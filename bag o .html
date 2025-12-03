@@ -1,0 +1,342 @@
+<!DOCTYPE html><a>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Magimath Grimoire — Pre-Calculus Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#04030b;
+    --bg2:#0b0520;
+    --rune:#7fe7ff;
+    --accent:#b88fff;
+    --candle:#ffde9e;
+    --card: rgba(10,8,18,0.56);
+    --glass: rgba(255,255,255,0.02);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family: 'Cormorant Garamond', serif;
+    color:#dfeefe;
+    background:
+      radial-gradient(800px 400px at 10% 20%, rgba(120,50,140,0.08), transparent 10%),
+      radial-gradient(600px 300px at 85% 80%, rgba(0,150,180,0.06), transparent 8%),
+      linear-gradient(180deg,var(--bg1),var(--bg2));
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* page frame */
+  .wrap{max-width:1100px;margin:32px auto;padding:28px;display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start}
+  header.grimoire{grid-column:1/-1;display:flex;gap:18px;align-items:center;padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid var(--glass)}
+  .sigil{width:84px;height:84px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.02), transparent);}
+  header h1{margin:0;font-family:'Amatic SC',cursive;font-size:40px;color:#f7f2ff;letter-spacing:1px}
+  header p{margin:0;color:#bcdbe6;font-size:13px}
+
+  /* left column */
+  .card{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--glass);box-shadow:0 8px 40px rgba(0,0,0,0.6)}
+  .portrait{display:block;margin:0 auto;border-radius:14px; width:200px;height:200px; object-fit:cover; border:5px solid rgba(127,231,255,0.06); box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+  .portrait.pulse{animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+  .name{font-size:20px;margin:12px 0 4px;text-align:center;font-weight:700}
+  .sub{font-size:13px;text-align:center;color:#a7d7e8;margin-bottom:10px}
+
+  .info-list{list-style:none;padding:0;margin:0;color:#cfeef8;font-size:14px}
+  .info-list li{padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.02)}
+
+  /* skill bars */
+  .skills{margin-top:12px}
+  .skill{margin-bottom:12px}
+  .skill .label{display:flex;justify-content:space-between;font-size:13px;color:#dff6ff}
+  .bar{height:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--rune),var(--accent));border-radius:10px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+
+  /* main content */
+  .main{padding:6px 0}
+  .section{margin-bottom:18px}
+  h2.section-title{font-family:'Amatic SC',cursive;margin:8px 0 12px;font-size:30px;color:#f4f6ff;text-shadow:0 0 12px rgba(120,50,200,0.08)}
+  .text{color:#d8f6ff;line-height:1.6}
+
+  /* spell circle */
+  .circle-wrap{display:flex;justify-content:center;margin-bottom:12px}
+  .spell-circle{width:220px;height:220px;border-radius:50%;display:grid;place-items:center;position:relative}
+  .circle-svg{position:absolute;inset:0;filter:drop-shadow(0 8px 30px rgba(120,40,200,0.15))}
+  .circle-core{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--rune);font-size:18px;text-shadow:0 0 10px rgba(127,231,255,0.18)}
+
+  /* projects grid */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .proj{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);transition:transform .34s ease,box-shadow .34s}
+  .proj:hover{transform:translateY(-8px) rotate(-0.4deg);box-shadow:0 18px 60px rgba(120,40,200,0.06);border-color: rgba(127,231,255,0.1)}
+  .proj .tag{font-size:12px;color:#aeefff;margin-bottom:6px}
+  .proj .title{font-weight:700;color:#f8feff}
+  .proj .desc{font-size:13px;color:#bfefff;min-height:42px;margin-top:6px}
+
+  /* achievements */
+  .ach-grid{display:flex;flex-direction:column;gap:10px}
+  .ach{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);transition:transform .3s ease}
+  .ach:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 45px rgba(184,143,255,0.05)}
+
+  /* socials */
+  .socials{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  .btn{display:inline-flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);color:#e8fbff;text-decoration:none;font-weight:600;transition:transform .18s}
+  .btn:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(127,231,255,0.06)}
+
+  /* glowing runes overlay (low z) */
+  .rune-layer{position:fixed;inset:0;pointer-events:none;z-index:0;mix-blend-mode:screen}
+  .rune{position:absolute;color:var(--rune);font-weight:700;text-shadow:0 0 18px rgba(127,231,255,0.12);opacity:.12;transform-origin:center center}
+
+  /* typewriter quote */
+  .quote{font-family:'Courier New',monospace;text-align:center;margin:6px 0 16px;color:#cfeeff}
+  .typed{display:inline-block;border-right:2px solid rgba(127,231,255,0.7);padding-right:6px;white-space:nowrap;overflow:hidden}
+
+  /* small screens */
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr;padding:18px}
+    .portrait{width:160px;height:160px}
+    header h1{font-size:28px}
+  }
+</style>
+</head>
+<body>
+  <div class="rune-layer" id="runeLayer" aria-hidden="true"></div>
+
+  <div class="wrap" role="main">
+    <header class="grimoire card" role="banner">
+      <div class="sigil" aria-hidden="true">
+        <!-- small magical sigil -->
+        <svg width="72" height="72" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" stroke="#7fe7ff" stroke-opacity="0.08" stroke-width="2"/>
+          <path d="M20 44c6-6 18-6 24 0" stroke="#b88fff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <circle cx="26" cy="28" r="3.2" fill="#7fe7ff"/>
+          <circle cx="38" cy="20" r="3.2" fill="#b88fff"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Magimath Grimoire</h1>
+        <p>Pre-Calculus Portfolio — Functions • Trig • Limits — by <strong id="ownerName" style="color:#e9f7ff">Gio Arreglado</strong></p>
+      </div>
+    </header>
+
+    <!-- left column -->
+    <aside>
+      <section class="card" aria-labelledby="profileTitle">
+        <img src="gio.jpg" alt="Profile photo" class="portrait pulse" id="portrait">
+        <div style="text-align:center;margin-top:12px">
+          <div class="name" id="nameText"> Gio Kyle Koan C. Arreglado</div>
+          <div class="sub">CIT-U student • STEM Student</div>
+        </div>
+        <ul class="info-list" aria-label="Personal info">
+          <li><strong>Age:</strong> <span id="age">16</span></li>
+          <li><strong>Birthday:</strong> <span id="bday">May 24, 2009</span></li>
+          <li><strong>Hobbies:</strong> <span id="hobbies">Badminton, Chess, coding</span></li>
+          <li><strong>Location:</strong> <span id="loc">Cebu City</span></li>
+        </ul>
+
+        <div class="skills" aria-label="Skills">
+          <h3 style="margin-top:12px">Applicable Skills in Pre-Calculus</h3>
+          <div class="skill">
+            <div class="label"><span>Function Analysis</span><span>50%</span></div>
+            <div class="bar"><div class="fill" data-fill="50%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>Trigonometric Mastery</span><span>86%</span></div>
+            <div class="bar"><div class="fill" data-fill="86%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>Analytical Graphing</span><span>88%</span></div>
+            <div class="bar"><div class="fill" data-fill="88%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>Problem Solving</span><span>74%</span></div>
+            <div class="bar"><div class="fill" data-fill="74%"></div></div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- right column -->
+    <main class="main" aria-live="polite">
+      <section class="card section">
+        <div class="circle-wrap">
+          <div class="spell-circle" aria-hidden="true">
+            <svg class="circle-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#7fe7ff"/><stop offset="1" stop-color="#b88fff"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(110,110)">
+                <circle r="100" fill="none" stroke="url(#g1)" stroke-width="1.2" opacity="0.08"/>
+                <g id="rings" stroke="url(#g1)" stroke-opacity="0.12" stroke-width="1.2" fill="none">
+                  <circle r="76"/>
+                  <circle r="56"/>
+                  <circle r="36"/>
+                </g>
+                <g id="runes" transform="rotate(0)">
+                  <text x="-82" y="-6" fill="#7fe7ff" font-size="12" opacity="0.8">π</text>
+                  <text x="52" y="-62" fill="#b88fff" font-size="12" opacity="0.8">lim</text>
+                  <text x="58" y="30" fill="#7fe7ff" font-size="12" opacity="0.8">sin</text>
+                  <text x="-10" y="68" fill="#b88fff" font-size="12" opacity="0.8">f(x)</text>
+                </g>
+              </g>
+            </svg>
+            <div class="circle-core">f(x)</div>
+          </div>
+        </div>
+
+        <div class="quote"><span class="typed" id="typed">“Mathematics is the magic that reveals patterns.”</span></div>
+
+        <div class="card" style="padding:16px">
+          <h2 class="section-title">Why I Chose STEM??</h2>
+          <p class="text">I chose STEM because it nurtures my curiosity in design, mathematics, and problem-solving. Architecture requires precision, creativity, and scientific understanding, all of which STEM develops. By mastering these skills, I can create innovative, sustainable, and functional structures that blend art with engineering when I become an architect.</p>
+        </div>
+      </section>
+
+      <section class="card section">
+        <h2 class="section-title">FUN FACT ABOUT ME ;D</h2>
+        <div class="projects" id="projects">
+          <div class="proj">
+
+            <div class="title">I'M FRIENDLY,THOUGHTFUL AND CUTE</div>
+
+          </div>
+          <div class="proj">
+
+            <div class="title">I LIKE ANIME ESPECIALLY ONE PIECE</div>
+
+          </div>
+          <div class="proj">
+
+            <div class="title">I LIKE TO EXPLORE AND E ALOT OF DIFFERENT CUISINE FROM OTHER COUNTRY</div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="card section">
+        <h2 class="section-title">Achievements</h2>
+        <div class="ach-grid">
+          <div class="ach">🏆 BEST IN MATH GRADE 8</div>
+		  <div class="ach">🏆 2ND PLACE BADMINTON(INTRAMURALS)</div>
+          <div class="ach">📜 3RD WRITING ESSAY(SY24-25)</div>
+          <div class="ach">🎓  Consistent Honor Grade 8</div>
+		   <div class="ach">🎓 Consistent Honor Grade 10</div>
+		    <div class="ach">🎓 Consistent Honor Grade 9</div>
+        </div>
+      </section>
+
+      <section class="card section">
+        <h2 class="section-title">Contact & P	rojects</h2>
+        <p class="text">Curious about my projects or want to collaborate? Reach out.</p>
+        <div class="socials" role="navigation" aria-label="social links">
+          <a class="btn" href="https://www.facebook.com/wawtovol102" target="_blank" rel="noopener">📘 Facebook</a>
+          <a class="btn" href="https://www.instagram.com/siomaisapunta	" target="_blank" rel="noopener">📷 Instagram</a>
+          <a class="btn" href="https://www.canva.com/design/DAG5alVzEuk/tuTVlZUX-56znPOBi1aahQ/edit?utm_content=DAG5alVzEuk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton">🎨 Canva PT3</a>
+		  <a class="btn" href="https://www.canva.com/design/DAGyfBgQYY0/8OyKw-FJfb4ptRwjVBIPRA/edit?utm_content=DAGyfBgQYY0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener">🎨 Canva PT1</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Typed rotating quotes (simple)
+    const quotes = [
+      '“Mathematics is the magic that reveals patterns.” — Sir Pahl',
+      '“Functions help us tame change and mystery.” — Sir Pahl',
+      '“Graphs are the maps of mathematical lands.” — Sir Pahl'
+    ];
+    let qi=0, ti=0, forward=true;
+    const tEl = document.getElementById('typed');
+    function typeTick(){
+      const q = quotes[qi % quotes.length];
+      if(forward){
+        ti++;
+        tEl.textContent = q.slice(0,ti);
+        if(ti>=q.length){ forward=false; setTimeout(typeTick,1500); return; }
+      } else {
+        ti--;
+        tEl.textContent = q.slice(0,ti);
+        if(ti<=0){ forward=true; qi++; setTimeout(typeTick,300); return; }
+      }
+      setTimeout(typeTick,28);
+    }
+    typeTick();
+
+    // floating runes generator (dark, subtle)
+    const runeLayer = document.getElementById('runeLayer');
+    const runes = ['π','∞','√','Σ','Δ','θ','∫','λ','f(x)','lim','sin','cos'];
+    function spawnRunes(n=18){
+      const W = window.innerWidth, H = window.innerHeight;
+      for(let i=0;i<n;i++){
+        const el = document.createElement('div');
+        el.className='rune';
+        el.textContent = runes[Math.floor(Math.random()*runes.length)];
+        const size = 18 + Math.random()*46;
+        el.style.fontSize = size+'px';
+        el.style.left = Math.random()*100 + 'vw';
+        el.style.top = Math.random()*100 + 'vh';
+        el.style.opacity = 0.04 + Math.random()*0.18;
+        el.style.transform = `rotate(${Math.random()*360}deg)`;
+        runeLayer.appendChild(el);
+        // gentle float animation
+        const mv = 6 + Math.random()*36;
+        el.animate([
+          { transform: `translateY(0vh) rotate(${Math.random()*360}deg)` },
+          { transform: `translateY(${ - (50 + Math.random()*120)}vh) rotate(${Math.random()*720}deg)` }
+        ],{duration:(40+Math.random()*80)*1000, iterations:Infinity, easing:'linear', delay:-Math.random()*20000});
+      }
+    }
+    spawnRunes(20);
+
+    // animate inner circle rotation slightly
+    const rings = document.querySelector('#rings');
+    if(rings){
+      rings.animate([
+        { transform: 'rotate(0deg) scale(1)' },
+        { transform: 'rotate(360deg) scale(1)' }
+      ],{ duration: 30000, iterations: Infinity, easing: 'linear' });
+    }
+
+    // animate skill bars when visible
+    const fills = document.querySelectorAll('.fill');
+    function fillSkills(){
+      fills.forEach(f => {
+        const val = f.dataset.fill || '60%'; f.style.width = val;
+      });
+    }
+    window.addEventListener('load', fillSkills);
+    window.addEventListener('scroll', ()=>{
+      // reveal .section on scroll
+      document.querySelectorAll('.section').forEach(s=>{
+        const r = s.getBoundingClientRect();
+        if(r.top < window.innerHeight - 60) s.classList.add('show');
+      });
+      // skills
+      const sk = document.querySelector('.skills');
+      if(sk){
+        const r = sk.getBoundingClientRect();
+        if(r.top < window.innerHeight - 80) fillSkills();
+      }
+    });
+    // initial reveal
+    document.querySelectorAll('.section').forEach(s=>{
+      const r = s.getBoundingClientRect();
+      if(r.top < window.innerHeight - 60) s.classList.add('show');
+    });
+
+    // clickable projects (placeholder: replace with real links)
+    document.getElementById('projects').addEventListener('click', e=>{
+      const p = e.target.closest('.proj');
+      if(!p) return;
+      alert('Open project: ' + p.querySelector('.title').textContent);
+    });
+
+    // accessibility: if JS disabled, content still readable by default styles
+  </script>
+</body>
+</html>
